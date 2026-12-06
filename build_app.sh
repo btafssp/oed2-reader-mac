@@ -8,9 +8,8 @@ BUNDLE_ID="${BUNDLE_ID:-io.github.oed2reader.OED}"
 VERSION=0.9.0; BUILD=1
 swift build -c release
 BIN=$(swift build -c release --show-bin-path)/OED
-OUT=build/OED.app; rm -rf build; mkdir -p $OUT/Contents/{MacOS,Frameworks,Resources}
+OUT=build/OED.app; rm -rf build; mkdir -p $OUT/Contents/{MacOS,Resources}
 cp "$BIN" $OUT/Contents/MacOS/OED
-cp ThirdParty/zstd/libzstd.dylib $OUT/Contents/Frameworks/
 cp Resources/oed.css Resources/help.html $OUT/Contents/Resources/
 ICONSET=build/AppIcon.iconset; mkdir -p $ICONSET
 for s in 16 32 128 256 512; do
@@ -38,7 +37,6 @@ cat > $OUT/Contents/Info.plist <<PL
 <key>NSPrincipalClass</key><string>NSApplication</string>
 </dict></plist>
 PL
-codesign --force --timestamp=none --options runtime --sign "$IDENTITY" $OUT/Contents/Frameworks/libzstd.dylib
 codesign --force --timestamp=none --options runtime --sign "$IDENTITY" $OUT
 codesign --verify --strict --deep $OUT
 if [[ "${1:-}" == "--install" ]]; then
