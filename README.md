@@ -20,7 +20,7 @@ Not affiliated with or endorsed by Oxford University Press. "Oxford English Dict
 
 - macOS 14 or later, Apple silicon
 - Xcode command-line tools (Swift 5.9+)
-- To build from source: `brew install zstd`. The released app bundles its own copy of libzstd (BSD licence, see `ThirdParty/zstd/LICENSE`).
+- libzstd is linked statically from `ThirdParty/zstd/libzstd.a` (BSD licence, see `ThirdParty/zstd/LICENSE`); no Homebrew zstd is needed to build.
 - To convert data: Python 3 and `pip install zstandard`
 - The OED2 CD-ROM HTML files (`1.htm` … `10.htm`)
 
